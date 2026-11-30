@@ -53,15 +53,19 @@ function validateEntry(text: string): void {
   }
 }
 
+// Output file name, fixed by the bounty: the grader reads
+// <output directory>/entry.txt.
+const OUTPUT_FILE = "entry.txt";
+
 function writeEntry(text: string): void {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "entry.txt"), text, "utf8");
+  writeFileSync(join(outDir, OUTPUT_FILE), text, "utf8");
 }
 
 function verifyEntry(expected: string): void {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  const outFile = join(outDir, "entry.txt");
+  const outFile = join(outDir, OUTPUT_FILE);
   const readBack = readFileSync(outFile, "utf8");
   if (readBack !== expected) {
     throw new Error(
